@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7 Tipos de Scroll Suave</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Syne:wght@700;800&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --border: #1e1e2e;
+    --accent: #7c6ff7;
+    --accent2: #f76f8e;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --tag-bg: #1a1a2e;
+  }
+
+  html { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; }
+
+  /* ─── LAYOUT ─── */
+  .page-shell {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+  }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 2.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    overflow-y: auto;
+  }
+
+  .sidebar-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .sidebar-logo span { color: var(--accent); }
+
+  .sidebar-nav { display: flex; flex-direction: column; gap: 0.25rem; }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.85rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: var(--muted);
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .nav-item:hover { background: var(--border); color: var(--text); }
+  .nav-item.active { background: #1a1635; border-color: var(--accent); color: var(--accent); }
+
+  .nav-number {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .nav-item.active .nav-number { background: var(--accent); color: #fff; }
+
+  /* ─── MAIN ─── */
+  .main { padding: 0; }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding: 5rem 4rem 4rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  /* ─── SECTION ─── */
+  .scroll-section {
+    padding: 4rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--accent);
+    padding: 0.35rem 0.6rem;
+    background: #1a1635;
+    border-radius: 6px;
+    margin-top: 0.15rem;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+
+  .section-title-block h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin-bottom: 0.4rem;
+  }
+
+  .section-title-block p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ─── DEMO CARD ─── */
+  .demo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .demo-bar {
+    background: #0d0d15;
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #ffbd2e; }
+  .dot-g { background: #28c840; }
+
+  .demo-body { padding: 0; }
+
+  /* Tag */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: 20px;
+    background: var(--tag-bg);
+    color: var(--accent);
+    border: 1px solid #2a2455;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Code block */
+  .code-block {
+    background: #08080f;
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 1.8rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.78rem;
+    line-height: 1.7;
+    color: #9090a8;
+    overflow-x: auto;
+  }
+  .code-block .k { color: #c792ea; }
+  .code-block .s { color: #c3e88d; }
+  .code-block .c { color: #4a4a60; font-style: italic; }
+  .code-block .p { color: var(--accent); }
+  .code-block .v { color: #f78c6c; }
+
+  /* ══════════════════════════════════════
+     1. PARALLAX SCROLL
+  ══════════════════════════════════════ */
+  .parallax-demo {
+    height: 260px;
+    overflow: hidden;
+    position: relative;
+    border-radius: 10px;
+    margin: 1.5rem;
+  }
+
+  .parallax-bg {
+    position: absolute;
+    inset: -40px;
+    background: linear-gradient(135deg, #1a1035 0%, #0d1a35 50%, #0a0a20 100%);
+    will-change: transform;
+    transition: transform 0.1s linear;
+  }
+
+  .parallax-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(124,111,247,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,111,247,0.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .parallax-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  .parallax-content h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .parallax-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.35;
+    will-change: transform;
+  }
+
+  .orb1 { width: 200px; height: 200px; background: var(--accent); top: -50px; left: -50px; }
+  .orb2 { width: 160px; height: 160px; background: var(--accent2); bottom: -40px; right: 20px; }
+
+  /* ══════════════════════════════════════
+     2. MOMENTUM / INERTIA SCROLL
+  ══════════════════════════════════════ */
+  .momentum-wrapper {
+    height: 220px;
+    overflow: hidden;
+    position: relative;
+    margin: 1.5rem;
+    border-radius: 10px;
+    cursor: grab;
+    user-select: none;
+  }
+  .momentum-wrapper:active { cursor: grabbing; }
+
+  .momentum-track {
+    display: flex;
+    gap: 1rem;
+    padding: 1.5rem;
+    width: max-content;
+    will-change: transform;
+  }
+
+  .momentum-card {
+    width: 160px;
+    height: 168px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .mc1 { background: linear-gradient(135deg, #1a1035, #2a1855); }
+  .mc2 { background: linear-gradient(135deg, #1a2535, #0d2040); }
+  .mc3 { background: linear-gradient(135deg, #251030, #3a1540); }
+  .mc4 { background: linear-gradient(135deg, #102535, #0d3545); }
+  .mc5 { background: linear-gradient(135deg, #201025, #350d30); }
+  .mc6 { background: linear-gradient(135deg, #151535, #202050); }
+
+  .mc-icon { font-size: 1.8rem; }
+  .mc-label { font-size: 0.72rem; color: var(--muted); }
+
+  .momentum-hint {
+    position: absolute;
+    bottom: 1rem;
+    right: 1.2rem;
+    font-size: 0.68rem;
+    color: var(--muted);
+    background: rgba(10,10,15,0.8);
+    padding: 0.25rem 0.6rem;
+    border-radius: 20px;
+    pointer-events: none;
+  }
+
+  /* ══════════════════════════════════════
+     3. SNAP SCROLL
+  ══════════════════════════════════════ */
+  .snap-container {
+    height: 220px;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    display: flex;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    margin: 1.5rem;
+    border-radius: 10px;
+    gap: 1px;
+    scrollbar-width: none;
+  }
+  .snap-container::-webkit-scrollbar { display: none; }
+
+  .snap-slide {
+    min-width: 100%;
+    scroll-snap-align: start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.75rem;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .ss1 { background: linear-gradient(135deg, #1a1035 0%, #0d0d1a 100%); }
+  .ss2 { background: linear-gradient(135deg, #0d1a35 0%, #0a1520 100%); }
+  .ss3 { background: linear-gradient(135deg, #1a1035 0%, #200a25 100%); }
+  .ss4 { background: linear-gradient(135deg, #0d1a20 0%, #0a150d 100%); }
+
+  .snap-slide h3 { font-size: 1.4rem; font-weight: 800; color: #fff; }
+  .snap-slide p { font-size: 0.8rem; color: var(--muted); }
+
+  .snap-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .snap-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .snap-dot.active { background: var(--accent); width: 20px; border-radius: 3px; }
+
+  /* ══════════════════════════════════════
+     4. REVEAL ON SCROLL
+  ══════════════════════════════════════ */
+  .reveal-demo {
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .reveal-item {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .reveal-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-item:nth-child(2) { transition-delay: 0.1s; }
+  .reveal-item:nth-child(3) { transition-delay: 0.2s; }
+  .reveal-item:nth-child(4) { transition-delay: 0.3s; }
+
+  .reveal-icon { font-size: 1.4rem; margin-bottom: 0.6rem; }
+  .reveal-title { font-size: 0.85rem; font-weight: 600; color: #fff; margin-bottom: 0.3rem; }
+  .reveal-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
+
+  /* ══════════════════════════════════════
+     5. STICKY + PROGRESS
+  ══════════════════════════════════════ */
+  .sticky-demo {
+    height: 320px;
+    overflow-y: scroll;
+    position: relative;
+    margin: 1.5rem;
+    border-radius: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  .sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(18,18,26,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sticky-header h4 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .progress-bar-wrap {
+    width: 120px;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.1s linear;
+  }
+
+  .sticky-content {
+    padding: 1.5rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .sticky-para {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.75;
+    padding: 1rem;
+    background: var(--tag-bg);
+    border-radius: 8px;
+    border-left: 2px solid var(--accent);
+  }
+
+  /* ══════════════════════════════════════
+     6. HORIZONTAL SCROLL (TIMELINE)
+  ══════════════════════════════════════ */
+  .timeline-outer {
+    overflow: hidden;
+    position: relative;
+    margin: 1.5rem;
+    border-radius: 10px;
+  }
+
+  .timeline-track {
+    display: flex;
+    gap: 0;
+    width: max-content;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .timeline-step {
+    width: 220px;
+    padding: 1.5rem 1.5rem 1.5rem 1.2rem;
+    background: var(--tag-bg);
+    border-right: 1px solid var(--border);
+    position: relative;
+    min-height: 180px;
+    flex-shrink: 0;
+  }
+
+  .timeline-step::before {
+    content: '';
+    position: absolute;
+    top: 2.5rem;
+    right: -1px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translateX(50%);
+    box-shadow: 0 0 0 3px rgba(124,111,247,0.2);
+  }
+
+  .timeline-step:last-child::before { display: none; }
+
+  .tl-year {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.75rem;
+  }
+
+  .tl-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.4rem;
+  }
+
+  .tl-desc { font-size: 0.76rem; color: var(--muted); line-height: 1.6; }
+
+  .timeline-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 0 1.5rem 1.5rem;
+  }
+
+  .tl-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .tl-btn:hover { background: var(--border); color: #fff; }
+
+  /* ══════════════════════════════════════
+     7. SMOOTH LERP / EASED
+  ══════════════════════════════════════ */
+  .lerp-viewport {
+    height: 260px;
+    overflow: hidden;
+    position: relative;
+    margin: 1.5rem;
+    border-radius: 10px;
+    background: #08080f;
+  }
+
+  .lerp-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    will-change: transform;
+  }
+
+  .lerp-row {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    gap: 1rem;
+    transition: background 0.2s;
+  }
+  .lerp-row:hover { background: var(--tag-bg); }
+
+  .lerp-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+  }
+
+  .lerp-info { flex: 1; }
+  .lerp-name { font-size: 0.83rem; font-weight: 600; color: #fff; }
+  .lerp-sub { font-size: 0.72rem; color: var(--muted); }
+  .lerp-badge { font-size: 0.68rem; font-weight: 600; padding: 0.2rem 0.5rem; border-radius: 20px; }
+  .badge-green { background: rgba(40,200,100,0.15); color: #28c864; }
+  .badge-blue { background: rgba(100,140,255,0.15); color: #648cff; }
+  .badge-purple { background: rgba(124,111,247,0.15); color: var(--accent); }
+
+  .lerp-scrollbar {
+    position: absolute;
+    right: 6px;
+    top: 6px;
+    bottom: 6px;
+    width: 4px;
+    background: var(--border);
+    border-radius: 2px;
+  }
+
+  .lerp-thumb {
+    width: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    position: absolute;
+    top: 0;
+    opacity: 0.6;
+    will-change: top, height;
+  }
+
+  .lerp-wheel-hint {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.68rem;
+    color: var(--muted);
+    background: rgba(10,10,15,0.85);
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  .footer-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--border); }
+
+  @media (max-width: 768px) {
+    .page-shell { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .hero, .scroll-section { padding: 2.5rem 1.5rem; }
+    .reveal-demo { grid-template-columns: 1fr; }
+    .footer { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-shell">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">scroll<span>·kit</span></div>
+    <div class="sidebar-nav">
+      <a href="#s1" class="nav-item active" data-id="s1">
+        <span class="nav-number">01</span> Parallax
+      </a>
+      <a href="#s2" class="nav-item" data-id="s2">
+        <span class="nav-number">02</span> Momentum / Drag
+      </a>
+      <a href="#s3" class="nav-item" data-id="s3">
+        <span class="nav-number">03</span> Snap Scroll
+      </a>
+      <a href="#s4" class="nav-item" data-id="s4">
+        <span class="nav-number">04</span> Reveal ao Scroll
+      </a>
+      <a href="#s5" class="nav-item" data-id="s5">
+        <span class="nav-number">05</span> Sticky + Progresso
+      </a>
+      <a href="#s6" class="nav-item" data-id="s6">
+        <span class="nav-number">06</span> Timeline Horizontal
+      </a>
+      <a href="#s7" class="nav-item" data-id="s7">
+        <span class="nav-number">07</span> LERP Suavizado
+      </a>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-eyebrow">Scroll Toolkit · 7 técnicas</div>
+      <h1>Scrolls modernos<br>prontos para usar</h1>
+      <p>Cada técnica abaixo é independente e copy-pasteable. Código limpo, zero dependências externas.</p>
+    </div>
+
+    <!-- ══ 1. PARALLAX ══ -->
+    <section class="scroll-section" id="s1">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <div class="section-title-block">
+          <h2>Parallax Scroll</h2>
+          <p>Camadas se movem em velocidades diferentes ao rolar, criando profundidade 3D.</p>
+        </div>
+      </div>
+      <div class="demo-card">
+        <div class="demo-bar">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+        </div>
+        <div class="demo-body">
+          <div class="parallax-demo" id="parallaxDemo">
+            <div class="parallax-bg" id="parallaxBg">
+              <div class="parallax-grid"></div>
+            </div>
+            <div class="parallax-orb orb1" id="parallaxOrb1"></div>
+            <div class="parallax-orb orb2" id="parallaxOrb2"></div>
+            <div class="parallax-content">
+              <div class="tag">✦ Parallax</div>
+              <h3>Mova o mouse</h3>
+              <p style="font-size:0.8rem;color:var(--muted)">As camadas se deslocam em velocidades diferentes</p>
+            </div>
+          </div>
+        </div>
+        <div class="code-block"><span class="c">// Parallax com mouse — versão para scroll também funciona</span>
+<span class="k">const</span> bg = document.<span class="p">getElementById</span>(<span class="s">'parallaxBg'</span>);
+window.<span class="p">addEventListener</span>(<span class="s">'mousemove'</span>, (e) =&gt; {
+  <span class="k">const</span> x = (e.clientX / window.innerWidth  - 0.5) * <span class="v">30</span>;
+  <span class="k">const</span> y = (e.clientY / window.innerHeight - 0.5) * <span class="v">20</span>;
+  bg.style.transform = <span class="s">`translate(${x}px, ${y}px)`</span>;
+});</div>
+      </div>
+    </section>
+
+    <!-- ══ 2. MOMENTUM ══ -->
+    <section class="scroll-section" id="s2">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <div class="section-title-block">
+          <h2>Momentum / Drag Scroll</h2>
+          <p>Arraste com o mouse — ao soltar, o conteúdo continua com inércia natural.</p>
+        </div>
+      </div>
+      <div class="demo-card">
+        <div class="demo-bar">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+        </div>
+        <div class="demo-body">
+          <div class="momentum-wrapper" id="momentumWrap">
+            <div class="momentum-track" id="momentumTrack">
+              <div class="momentum-card mc1"><span class="mc-icon">🎨</span>Design<span class="mc-label">Arraste →</span></div>
+              <div class="momentum-card mc2"><span class="mc-icon">⚡</span>Performance<span class="mc-label">Inércia real</span></div>
+              <div class="momentum-card mc3"><span class="mc-icon">🔮</span>3D Motion<span class="mc-label">Suave</span></div>
+              <div class="momentum-card mc4"><span class="mc-icon">🌊</span>Fluid UX<span class="mc-label">Natural</span></div>
+              <div class="momentum-card mc5"><span class="mc-icon">🚀</span>Zero lib<span class="mc-label">Puro JS</span></div>
+              <div class="momentum-card mc6"><span class="mc-icon">💎</span>Polished<span class="mc-label">Pronto</span></div>
+            </div>
+            <span class="momentum-hint">← arraste →</span>
+          </div>
+        </div>
+        <div class="code-block"><span class="c">// Drag scroll com momentum (inércia)</span>
+<span class="k">let</span> isDragging = <span class="v">false</span>, startX, scrollLeft, velX = <span class="v">0</span>;
+wrap.<span class="p">addEventListener</span>(<span class="s">'mousedown'</span>, e =&gt; {
+  isDragging = <span class="v">true</span>; startX = e.pageX; scrollLeft = track.offsetLeft;
+});
+<span class="p">requestAnimationFrame</span>(<span class="k">function</span> loop() {
+  <span class="k">if</span> (!isDragging) { currentX += velX; velX *= <span class="v">0.92</span>; } <span class="c">// fricção</span>
+  track.style.transform = <span class="s">`translateX(${currentX}px)`</span>;
+  <span class="p">requestAnimationFrame</span>(loop);
+});</div>
+      </div>
+    </section>
+
+    <!-- ══ 3. SNAP ══ -->
+    <section class="scroll-section" id="s3">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <div class="section-title-block">
+          <h2>Snap Scroll</h2>
+          <p>O scroll "encaixa" em seções com precisão — perfeito para sliders e onboarding.</p>
+        </div>
+      </div>
+      <div class="demo-card">
+        <div class="demo-bar">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+        </div>
+        <div class="demo-body">
+          <div class="snap-container" id="snapContainer">
+            <div class="snap-slide ss1">
+              <h3>✦ Slide 1</h3>
+              <p>Role horizontalmente para navegar</p>
+            </div>
+            <div class="snap-slide ss2">
+              <h3>✦ Slide 2</h3>
+              <p>CSS scroll-snap sem JavaScript</p>
+            </div>
+            <div class="snap-slide ss3">
+              <h3>✦ Slide 3</h3>
+              <p>Encaixa com precisão perfeita</p>
+            </div>
+            <div class="snap-slide ss4">
+              <h3>✦ Slide 4</h3>
+              <p>Ideal para mobile e touch</p>
+            </div>
+          </div>
+          <div class="snap-dots">
+            <div class="snap-dot active" data-idx="0"></div>
+            <div class="snap-dot" data-idx="1"></div>
+            <div class="snap-dot" data-idx="2"></div>
+            <div class="snap-dot" data-idx="3"></div>
+          </div>
+        </div>
+        <div class="code-block"><span class="c">/* Snap Scroll — puro CSS */</span>
+.container {
+  <span class="p">overflow-x</span>: <span class="s">scroll</span>;
+  <span class="p">scroll-snap-type</span>: <span class="s">x mandatory</span>;
+  <span class="p">display</span>: <span class="s">flex</span>;
+}
+.slide {
+  <span class="p">min-width</span>: <span class="v">100%</span>;
+  <span class="p">scroll-snap-align</span>: <span class="s">start</span>;
+}</div>
+      </div>
+    </section>
+
+    <!-- ══ 4. REVEAL ══ -->
+    <section class="scroll-section" id="s4">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <div class="section-title-block">
+          <h2>Reveal ao Scroll</h2>
+          <p>Elementos aparecem com fade + slide quando entram na viewport. Role a página.</p>
+        </div>
+      </div>
+      <div class="demo-card">
+        <div class="demo-bar">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+        </div>
+        <div class="demo-body">
+          <div class="reveal-demo">
+            <div class="reveal-item" data-reveal>
+              <div class="reveal-icon">🎯</div>
+              <div class="reveal-title">Intersection Observer</div>
+              <div class="reveal-desc">API nativa do browser, sem bibliotecas.</div>
+            </div>
+            <div class="reveal-item" data-reveal>
+              <div class="reveal-icon">⏱️</div>
+              <div class="reveal-title">Stagger Delay</div>
+              <div class="reveal-desc">Cada item aparece com pequeno atraso.</div>
+            </div>
+            <div class="reveal-item" data-reveal>
+              <div class="reveal-icon">🎨</div>
+              <div class="reveal-title">CSS Transition</div>
+              <div class="reveal-desc">GPU-acelerado, sem janks ou drops.</div>
+            </div>
+            <div class="reveal-item" data-reveal>
+              <div class="reveal-icon">📱</div>
+              <div class="reveal-title">Mobile-ready</div>
+              <div class="reveal-desc">Funciona perfeitamente em touch.</div>
+            </div>
+          </div>
+        </div>
+        <div class="code-block"><span class="c">// Reveal com IntersectionObserver</span>
+<span class="k">const</span> obs = <span class="k">new</span> <span class="p">IntersectionObserver</span>((entries) =&gt; {
+  entries.<span class="p">forEach</span>(e =&gt; {
+    <span class="k">if</span> (e.isIntersecting) e.target.classList.<span class="p">add</span>(<span class="s">'visible'</span>);
+  });
+}, { threshold: <span class="v">0.15</span> });
+document.<span class="p">querySelectorAll</span>(<span class="s">'[data-reveal]'</span>).<span class="p">forEach</span>(el =&gt; obs.<span class="p">observe</span>(el));</div>
+      </div>
+    </section>
+
+    <!-- ══ 5. STICKY + PROGRESS ══ -->
+    <section class="scroll-section" id="s5">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <div class="section-title-block">
+          <h2>Sticky Header + Barra de Progresso</h2>
+          <p>Header gruda no topo e a barra mostra o progresso de leitura em tempo real.</p>
+        </div>
+      </div>
+      <div class="demo-card">
+        <div class="demo-bar">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+        </div>
+        <div class="demo-body">
+          <div class="sticky-demo" id="stickyDemo">
+            <div class="sticky-header">
+              <h4>Artigo · Role para ler</h4>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-fill" id="stickyProgress"></div>
+              </div>
+            </div>
+            <div class="sticky-content">
+              <div class="sticky-para">O scroll suave melhora a experiência do usuário ao eliminar saltos bruscos durante a navegação. Uma transição fluida comunica qualidade e atenção ao detalhe.</div>
+              <div class="sticky-para">A inércia natural imita o comportamento físico, tornando a interface mais intuitiva. O cérebro processa movimentos suaves como mais seguros e confiáveis.</div>
+              <div class="sticky-para">Snap scroll garante que o usuário sempre veja o conteúdo completo, sem cortes. Elimina a frustração de parar em posições intermediárias ambíguas.</div>
+              <div class="sticky-para">Revelar elementos progressivamente cria hierarquia visual e guia o olhar. O usuário absorve informação de forma mais natural quando ela aparece gradualmente.</div>
+              <div class="sticky-para">A barra de progresso reduz a ansiedade de leitura, pois o usuário sabe exatamente quanto conteúdo resta. É um elemento pequeno com grande impacto na retenção.</div>
+            </div>
+          </div>
+        </div>
+        <div class="code-block"><span class="c">// Barra de progresso de leitura</span>
+container.<span class="p">addEventListener</span>(<span class="s">'scroll'</span>, () =&gt; {
+  <span class="k">const</span> { scrollTop, scrollHeight, clientHeight } = container;
+  <span class="k">const</span> pct = scrollTop / (scrollHeight - clientHeight) * <span class="v">100</span>;
+  bar.style.width = <span class="s">`${pct}%`</span>;
+});</div>
+      </div>
+    </section>
+
+    <!-- ══ 6. TIMELINE HORIZONTAL ══ -->
+    <section class="scroll-section" id="s6">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <div class="section-title-block">
+          <h2>Timeline Horizontal com Controle</h2>
+          <p>Navegação suave por steps — ideal para timelines, processos e roadmaps.</p>
+        </div>
+      </div>
+      <div class="demo-card">
+        <div class="demo-bar">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+        </div>
+        <div class="demo-body">
+          <div class="timeline-outer">
+            <div class="timeline-track" id="timelineTrack">
+              <div class="timeline-step">
+                <div class="tl-year">2021</div>
+                <div class="tl-title">Início do projeto</div>
+                <div class="tl-desc">Pesquisa inicial e definição de escopo com stakeholders.</div>
+              </div>
+              <div class="timeline-step">
+                <div class="tl-year">2022 Q1</div>
+                <div class="tl-title">MVP lançado</div>
+                <div class="tl-desc">Primeira versão em produção com feedback de usuários reais.</div>
+              </div>
+              <div class="timeline-step">
+                <div class="tl-year">2022 Q3</div>
+                <div class="tl-title">Série A · $4M</div>
+                <div class="tl-desc">Rodada de investimento para escalar a equipe e produto.</div>
+              </div>
+              <div class="timeline-step">
+                <div class="tl-year">2023</div>
+                <div class="tl-title">100k usuários</div>
+                <div class="tl-desc">Marco de crescimento orgânico sem campanhas pagas.</div>
+              </div>
+              <div class="timeline-step">
+                <div class="tl-year">2024</div>
+                <div class="tl-title">V2 · Redesign</div>
+                <div class="tl-desc">Novo design system e arquitetura escalável.</div>
+              </div>
+              <div class="timeline-step" style="border-right:none">
+                <div class="tl-year">Hoje</div>
+                <div class="tl-title">Em expansão</div>
+                <div class="tl-desc">Mercados internacionais e novas parcerias estratégicas.</div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-controls">
+            <button class="tl-btn" id="tlPrev">←</button>
+            <button class="tl-btn" id="tlNext">→</button>
+          </div>
+        </div>
+        <div class="code-block"><span class="c">// Timeline horizontal com easing suave</span>
+<span class="k">let</span> tlIndex = <span class="v">0</span>;
+<span class="k">const</span> STEP_W = <span class="v">220</span>;
+btn.<span class="p">addEventListener</span>(<span class="s">'click'</span>, () =&gt; {
+  tlIndex = <span class="p">Math.min</span>(tlIndex + <span class="v">1</span>, maxIndex);
+  track.style.transform = <span class="s">`translateX(-${tlIndex * STEP_W}px)`</span>;
+  <span class="c">// CSS: transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)</span>
+});</div>
+      </div>
+    </section>
+
+    <!-- ══ 7. LERP ══ -->
+    <section class="scroll-section" id="s7">
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <div class="section-title-block">
+          <h2>LERP — Interpolação Linear Suavizada</h2>
+          <p>O scroll real e o visual se aproximam gradualmente — efeito fluido e viscoso.</p>
+        </div>
+      </div>
+      <div class="demo-card">
+        <div class="demo-bar">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+        </div>
+        <div class="demo-body">
+          <div class="lerp-viewport" id="lerpViewport">
+            <div class="lerp-track" id="lerpTrack">
+              <div class="lerp-row">
+                <div class="lerp-avatar" style="background:#1a1635">🔮</div>
+                <div class="lerp-info"><div class="lerp-name">LERP Scroll</div><div class="lerp-sub">Linear Interpolation</div></div>
+                <span class="lerp-badge badge-purple">Ativo</span>
+              </div>
+              <div class="lerp-row">
+                <div class="lerp-avatar" style="background:#102535">⚡</div>
+                <div class="lerp-info"><div class="lerp-name">60fps garantido</div><div class="lerp-sub">requestAnimationFrame</div></div>
+                <span class="lerp-badge badge-green">Smooth</span>
+              </div>
+              <div class="lerp-row">
+                <div class="lerp-avatar" style="background:#1a1025">🌊</div>
+                <div class="lerp-info"><div class="lerp-name">Easing viscoso</div><div class="lerp-sub">Fator 0.08 – 0.15</div></div>
+                <span class="lerp-badge badge-blue">Fluido</span>
+              </div>
+              <div class="lerp-row">
+                <div class="lerp-avatar" style="background:#0a1520">🎯</div>
+                <div class="lerp-info"><div class="lerp-name">Customizável</div><div class="lerp-sub">Ajuste o lerp factor</div></div>
+                <span class="lerp-badge badge-purple">Config</span>
+              </div>
+              <div class="lerp-row">
+                <div class="lerp-avatar" style="background:#151535">💎</div>
+                <div class="lerp-info"><div class="lerp-name">GPU Acelerado</div><div class="lerp-sub">will-change: transform</div></div>
+                <span class="lerp-badge badge-green">Perf</span>
+              </div>
+              <div class="lerp-row">
+                <div class="lerp-avatar" style="background:#201020">🚀</div>
+                <div class="lerp-info"><div class="lerp-name">Sem dependências</div><div class="lerp-sub">Vanilla JS puro</div></div>
+                <span class="lerp-badge badge-blue">Zero dep</span>
+              </div>
+              <div class="lerp-row">
+                <div class="lerp-avatar" style="background:#102520">🔧</div>
+                <div class="lerp-info"><div class="lerp-name">Role aqui</div><div class="lerp-sub">Veja a suavidade</div></div>
+                <span class="lerp-badge badge-purple">Demo</span>
+              </div>
+              <div class="lerp-row">
+                <div class="lerp-avatar" style="background:#1a1535">✦</div>
+                <div class="lerp-info"><div class="lerp-name">copy · paste · use</div><div class="lerp-sub">Pronto para produção</div></div>
+                <span class="lerp-badge badge-green">Ready</span>
+              </div>
+            </div>
+            <div class="lerp-scrollbar">
+              <div class="lerp-thumb" id="lerpThumb" style="height:40px"></div>
+            </div>
+            <div class="lerp-wheel-hint">↕ role aqui para sentir o LERP</div>
+          </div>
+        </div>
+        <div class="code-block"><span class="c">// LERP — a fórmula mágica</span>
+<span class="k">let</span> targetY = <span class="v">0</span>, currentY = <span class="v">0</span>;
+<span class="k">const</span> LERP = <span class="v">0.1</span>; <span class="c">// 0.05 = mais lento · 0.2 = mais rápido</span>
+viewport.<span class="p">addEventListener</span>(<span class="s">'wheel'</span>, e =&gt; targetY += e.deltaY);
+<span class="p">requestAnimationFrame</span>(<span class="k">function</span> tick() {
+  currentY += (targetY - currentY) * LERP; <span class="c">// interpolação</span>
+  track.style.transform = <span class="s">`translateY(-${currentY}px)`</span>;
+  <span class="p">requestAnimationFrame</span>(tick);
+});</div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <span>7 técnicas de scroll</span>
+      <span class="footer-dot"></span>
+      <span>Vanilla JS · CSS Moderno</span>
+      <span class="footer-dot"></span>
+      <span>Zero dependências</span>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ══ SIDEBAR ACTIVE ══
+const navItems = document.querySelectorAll('.nav-item');
+const sections = document.querySelectorAll('.scroll-section');
+const mainEl = document.querySelector('.main');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 200) current = s.id;
+  });
+  navItems.forEach(n => {
+    n.classList.toggle('active', n.dataset.id === current);
+  });
+}, { passive: true });
+
+navItems.forEach(n => {
+  n.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.getElementById(n.dataset.id);
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// ══ 1. PARALLAX ══
+const parallaxDemo = document.getElementById('parallaxDemo');
+const parallaxBg   = document.getElementById('parallaxBg');
+const orb1         = document.getElementById('parallaxOrb1');
+const orb2         = document.getElementById('parallaxOrb2');
+
+parallaxDemo.addEventListener('mousemove', e => {
+  const rect = parallaxDemo.getBoundingClientRect();
+  const x = ((e.clientX - rect.left) / rect.width - 0.5);
+  const y = ((e.clientY - rect.top)  / rect.height - 0.5);
+  parallaxBg.style.transform = `translate(${x * 30}px, ${y * 20}px)`;
+  orb1.style.transform = `translate(${x * 50}px, ${y * 40}px)`;
+  orb2.style.transform = `translate(${x * -40}px, ${y * -30}px)`;
+});
+
+// ══ 2. MOMENTUM DRAG ══
+(function() {
+  const wrap  = document.getElementById('momentumWrap');
+  const track = document.getElementById('momentumTrack');
+  let isDragging = false, startX = 0, currentX = 0, velX = 0, lastX = 0, raf;
+  const MAX = 0;
+  const MIN = -(track.scrollWidth - wrap.clientWidth + 32);
+
+  function clamp(v) { return Math.max(MIN, Math.min(MAX, v)); }
+
+  wrap.addEventListener('mousedown', e => {
+    isDragging = true;
+    startX = e.pageX - currentX;
+    velX = 0;
+    cancelAnimationFrame(raf);
+    wrap.style.cursor = 'grabbing';
+  });
+
+  window.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    const newX = clamp(e.pageX - startX);
+    velX = newX - currentX;
+    currentX = newX;
+    track.style.transform = `translateX(${currentX}px)`;
+    lastX = e.pageX;
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    wrap.style.cursor = 'grab';
+    function inertia() {
+      velX *= 0.92;
+      currentX = clamp(currentX + velX);
+      track.style.transform = `translateX(${currentX}px)`;
+      if (Math.abs(velX) > 0.3) raf = requestAnimationFrame(inertia);
+    }
+    inertia();
+  });
+})();
+
+// ══ 3. SNAP DOTS ══
+(function() {
+  const container = document.getElementById('snapContainer');
+  const dots = document.querySelectorAll('.snap-dot');
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const idx = parseInt(dot.dataset.idx);
+      container.scrollTo({ left: idx * container.clientWidth, behavior: 'smooth' });
+    });
+  });
+
+  container.addEventListener('scroll', () => {
+    const idx = Math.round(container.scrollLeft / container.clientWidth);
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+  }, { passive: true });
+})();
+
+// ══ 4. REVEAL ══
+(function() {
+  const items = document.querySelectorAll('[data-reveal]');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  items.forEach(el => obs.observe(el));
+})();
+
+// ══ 5. STICKY PROGRESS ══
+(function() {
+  const demo = document.getElementById('stickyDemo');
+  const bar  = document.getElementById('stickyProgress');
+  demo.addEventListener('scroll', () => {
+    const { scrollTop, scrollHeight, clientHeight } = demo;
+    const pct = scrollTop / (scrollHeight - clientHeight) * 100;
+    bar.style.width = `${pct}%`;
+  }, { passive: true });
+})();
+
+// ══ 6. TIMELINE ══
+(function() {
+  const track = document.getElementById('timelineTrack');
+  const prev  = document.getElementById('tlPrev');
+  const next  = document.getElementById('tlNext');
+  let idx = 0;
+  const STEP = 220;
+  const MAX_IDX = 4;
+
+  function update() {
+    track.style.transform = `translateX(-${idx * STEP}px)`;
+    prev.style.opacity = idx === 0 ? '0.3' : '1';
+    next.style.opacity = idx >= MAX_IDX ? '0.3' : '1';
+  }
+
+  prev.addEventListener('click', () => { idx = Math.max(0, idx - 1); update(); });
+  next.addEventListener('click', () => { idx = Math.min(MAX_IDX, idx + 1); update(); });
+  update();
+})();
+
+// ══ 7. LERP ══
+(function() {
+  const viewport = document.getElementById('lerpViewport');
+  const track    = document.getElementById('lerpTrack');
+  const thumb    = document.getElementById('lerpThumb');
+  const LERP     = 0.1;
+  let targetY = 0, currentY = 0;
+  const ROWS = 8, ROW_H = 62;
+  const CONTENT_H = ROWS * ROW_H;
+  const VIEW_H = 260;
+  const MAX_SCROLL = CONTENT_H - VIEW_H;
+
+  viewport.addEventListener('wheel', e => {
+    e.preventDefault();
+    targetY = Math.max(0, Math.min(MAX_SCROLL, targetY + e.deltaY * 0.8));
+  }, { passive: false });
+
+  function tick() {
+    currentY += (targetY - currentY) * LERP;
+    track.style.transform = `translateY(-${currentY}px)`;
+
+    // scrollbar thumb
+    const thumbH = (VIEW_H / CONTENT_H) * VIEW_H;
+    const thumbTop = (currentY / MAX_SCROLL) * (VIEW_H - thumbH - 12);
+    thumb.style.height = thumbH + 'px';
+    thumb.style.top = thumbTop + 'px';
+
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>
